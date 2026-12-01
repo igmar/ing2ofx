@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Linux, os: ubuntu-latest, artifact: ing2ofx-linux-amd64, binary: ing2ofx }
+          - { name: macOS, os: macos-latest, artifact: ing2ofx-macos-arm64, binary: ing2ofx }
+          - { name: Windows, os: windows-latest, artifact: ing2ofx-windows-amd64, binary: ing2ofx.exe }
+    steps:
+      # Keep LF line endings on Windows: the tests compare with a golden file.
+      - name: Disable line ending conversion
+        run: git config --global core.autocrlf false
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+
+      - name: Check formatting
+        if: runner.os == 'Linux'
+        run: make fmt-check
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Test
+        run: go test ./...
+
+      - name: Build
+        run: go build -trimpath -o ${{ matrix.binary }} .
+
+      - name: Smoke test
+        run: ./${{ matrix.binary }} -d out testdata/sample.csv
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.binary }}
+          if-no-files-found: error
