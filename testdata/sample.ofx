@@ -1,0 +1,165 @@
+
+<OFX>
+   <SIGNONMSGSRSV1>
+      <SONRS>                            <!-- Begin signon -->
+         <STATUS>                        <!-- Begin status aggregate -->
+            <CODE>0</CODE>               <!-- OK -->
+            <SEVERITY>INFO</SEVERITY>
+         </STATUS>
+         <DTSERVER>20261122</DTSERVER>   <!-- Oct. 29, 1999, 10:10:03 am -->
+         <LANGUAGE>ENG</LANGUAGE>        <!-- Language used in response -->
+         <DTPROFUP>20261122</DTPROFUP>   <!-- Last update to profile-->
+         <DTACCTUP>20261122</DTACCTUP>   <!-- Last account update -->
+         <FI>                            <!-- ID of receiving institution -->
+            <ORG>NCH</ORG>               <!-- Name of ID owner -->
+            <FID>1001</FID>              <!-- Actual ID -->
+         </FI>
+      </SONRS>                           <!-- End of signon -->
+   </SIGNONMSGSRSV1>
+   <BANKMSGSRSV1>
+      <STMTTRNRS>                        <!-- Begin response -->
+         <TRNUID>1001</TRNUID>           <!-- Client ID sent in request -->
+         <STATUS>                     <!-- Start status aggregate -->
+            <CODE>0</CODE>            <!-- OK -->
+            <SEVERITY>INFO</SEVERITY>
+         </STATUS>
+         <STMTRS>                         <!-- Begin statement response -->
+            <CURDEF>EUR</CURDEF>
+            <BANKACCTFROM>                <!-- Identify the account -->
+               <BANKID>121099999</BANKID> <!-- Routing transit or other FI ID -->
+               <ACCTID>NL00INGB0001234567</ACCTID> <!-- Account number -->
+               <ACCTTYPE>CHECKING</ACCTTYPE><!-- Account type -->
+            </BANKACCTFROM>               <!-- End of account ID -->
+            <BANKTRANLIST>                <!-- Begin list of statement trans. -->
+               <DTSTART>20160104</DTSTART>
+               <DTEND>20160110</DTEND>
+               <STMTTRN>
+                  <TRNTYPE>POS</TRNTYPE>
+                  <DTPOSTED>20160104</DTPOSTED>
+                  <TRNAMT>-23.45</TRNAMT>
+                  <FITID>2016010418422345</FITID>
+                  <NAME>ALBERT HEIJN 1234 UTRECHT</NAME>
+                  <BANKACCTTO>
+                     <BANKID></BANKID>
+                     <ACCTID></ACCTID>
+                     <ACCTTYPE>CHECKING</ACCTTYPE>
+                  </BANKACCTTO>
+                  <MEMO>Pasvolgnr:001 03-01-2016 18:42 Transactie:A1B2C3 Term:XYZ123</MEMO>
+               </STMTTRN>
+               <STMTTRN>
+                  <TRNTYPE>POS</TRNTYPE>
+                  <DTPOSTED>20160104</DTPOSTED>
+                  <TRNAMT>-23.45</TRNAMT>
+                  <FITID>20160104184223451</FITID>
+                  <NAME>ALBERT HEIJN 1234 UTRECHT</NAME>
+                  <BANKACCTTO>
+                     <BANKID></BANKID>
+                     <ACCTID></ACCTID>
+                     <ACCTTYPE>CHECKING</ACCTTYPE>
+                  </BANKACCTTO>
+                  <MEMO>Pasvolgnr:001 03-01-2016 18:42 Transactie:D4E5F6 Term:XYZ123</MEMO>
+               </STMTTRN>
+               <STMTTRN>
+                  <TRNTYPE>CREDIT</TRNTYPE>
+                  <DTPOSTED>20160105</DTPOSTED>
+                  <TRNAMT>2500.00</TRNAMT>
+                  <FITID>NL11RABO012345678920160105250000</FITID>
+                  <NAME>Werkgever BV</NAME>
+                  <BANKACCTTO>
+                     <BANKID></BANKID>
+                     <ACCTID>NL11RABO0123456789</ACCTID>
+                     <ACCTTYPE>CHECKING</ACCTTYPE>
+                  </BANKACCTTO>
+                  <MEMO>Salaris januari 2016</MEMO>
+               </STMTTRN>
+               <STMTTRN>
+                  <TRNTYPE>ATM</TRNTYPE>
+                  <DTPOSTED>20160106</DTPOSTED>
+                  <TRNAMT>-50.00</TRNAMT>
+                  <FITID>2016010609155000</FITID>
+                  <NAME>Geldautomaat Centrum</NAME>
+                  <BANKACCTTO>
+                     <BANKID></BANKID>
+                     <ACCTID></ACCTID>
+                     <ACCTTYPE>CHECKING</ACCTTYPE>
+                  </BANKACCTTO>
+                  <MEMO>05-01-2016 09:15 Pasvolgnr:001</MEMO>
+               </STMTTRN>
+               <STMTTRN>
+                  <TRNTYPE>DIRECTDEBIT</TRNTYPE>
+                  <DTPOSTED>20160107</DTPOSTED>
+                  <TRNAMT>-81.10</TRNAMT>
+                  <FITID>NL22ABNA0987654321201601078110</FITID>
+                  <NAME>Energie NV</NAME>
+                  <BANKACCTTO>
+                     <BANKID></BANKID>
+                     <ACCTID>NL22ABNA0987654321</ACCTID>
+                     <ACCTTYPE>CHECKING</ACCTTYPE>
+                  </BANKACCTTO>
+                  <MEMO>Voorschot januari klantnr 12345</MEMO>
+               </STMTTRN>
+               <STMTTRN>
+                  <TRNTYPE>PAYMENT</TRNTYPE>
+                  <DTPOSTED>20160108</DTPOSTED>
+                  <TRNAMT>-12.00</TRNAMT>
+                  <FITID>NL33INGB0007654321201601081200</FITID>
+                  <NAME>J Jansen</NAME>
+                  <BANKACCTTO>
+                     <BANKID></BANKID>
+                     <ACCTID>NL33INGB0007654321</ACCTID>
+                     <ACCTTYPE>CHECKING</ACCTTYPE>
+                  </BANKACCTTO>
+                  <MEMO>Bedankt voor het lenen</MEMO>
+               </STMTTRN>
+               <STMTTRN>
+                  <TRNTYPE>OTHER</TRNTYPE>
+                  <DTPOSTED>20160110</DTPOSTED>
+                  <TRNAMT>1.00</TRNAMT>
+                  <FITID>20160110100</FITID>
+                  <NAME>Onbekend</NAME>
+                  <BANKACCTTO>
+                     <BANKID></BANKID>
+                     <ACCTID></ACCTID>
+                     <ACCTTYPE>CHECKING</ACCTTYPE>
+                  </BANKACCTTO>
+                  <MEMO>Geen code</MEMO>
+               </STMTTRN>
+            </BANKTRANLIST>                   <!-- End list of statement trans. -->
+            <LEDGERBAL>                       <!-- Ledger balance aggregate -->
+               <BALAMT>0</BALAMT>
+               <DTASOF>199910291120</DTASOF><!-- Bal date: 10/29/99, 11:20 am -->
+            </LEDGERBAL>                      <!-- End ledger balance -->
+         </STMTRS>
+         <STMTRS>                         <!-- Begin statement response -->
+            <CURDEF>EUR</CURDEF>
+            <BANKACCTFROM>                <!-- Identify the account -->
+               <BANKID>121099999</BANKID> <!-- Routing transit or other FI ID -->
+               <ACCTID>NL00INGB0009876543</ACCTID> <!-- Account number -->
+               <ACCTTYPE>CHECKING</ACCTTYPE><!-- Account type -->
+            </BANKACCTFROM>               <!-- End of account ID -->
+            <BANKTRANLIST>                <!-- Begin list of statement trans. -->
+               <DTSTART>20160104</DTSTART>
+               <DTEND>20160110</DTEND>
+               <STMTTRN>
+                  <TRNTYPE>CREDIT</TRNTYPE>
+                  <DTPOSTED>20160109</DTPOSTED>
+                  <TRNAMT>100.00</TRNAMT>
+                  <FITID>NL00INGB00012345672016010910000</FITID>
+                  <NAME>Spaarrekening</NAME>
+                  <BANKACCTTO>
+                     <BANKID></BANKID>
+                     <ACCTID>NL00INGB0001234567</ACCTID>
+                     <ACCTTYPE>CHECKING</ACCTTYPE>
+                  </BANKACCTTO>
+                  <MEMO>Naar spaarrekening</MEMO>
+               </STMTTRN>
+            </BANKTRANLIST>                   <!-- End list of statement trans. -->
+            <LEDGERBAL>                       <!-- Ledger balance aggregate -->
+               <BALAMT>0</BALAMT>
+               <DTASOF>199910291120</DTASOF><!-- Bal date: 10/29/99, 11:20 am -->
+            </LEDGERBAL>                      <!-- End ledger balance -->
+         </STMTRS>
+      </STMTTRNRS>                        <!-- End of transaction -->
+   </BANKMSGSRSV1>
+</OFX>
+      
