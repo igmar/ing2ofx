@@ -77,3 +77,18 @@ go test ./...
 ## Licence
 
 MIT. See `LICENSE`.
+
+## Releases
+
+Pushing a version tag publishes a GitHub Release
+(`.github/workflows/release.yml`):
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+The release holds one archive per platform (Linux and macOS on amd64 and
+arm64, Windows on amd64), each with the program, this README and the licence,
+plus a `SHA256SUMS` file. `bash .github/package.sh v1.0.0 dist` builds the
+same archives locally.

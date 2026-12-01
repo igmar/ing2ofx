@@ -1,0 +1,32 @@
+name: Release
+
+# Pushing a version tag (v1.0.0) tests the program, cross-compiles it for
+# every platform below and publishes the archives as a GitHub Release.
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write # to create the release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+
+      - name: Test
+        run: go vet ./... && go test ./...
+
+      - name: Build archives
+        run: bash .github/package.sh "$GITHUB_REF_NAME" dist
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --generate-notes --verify-tag

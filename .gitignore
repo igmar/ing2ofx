@@ -3,3 +3,5 @@
 /ing2ofx.exe
 # default output directory
 /ofx/
+# locally built release archives
+/dist/
